@@ -13,7 +13,7 @@ def train_model(csv_path, input_size, hidden_size, output_size, batch_size=32, l
     dataloader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
     
     #instanziamento del modello
-    model = FNN(input_size, hidden_size, output_size)
+    model = FeedForwardNN(input_size, hidden_size, output_size)
     
     #definizione della la loss e dell'ottimizzatore
     criterion = nn.CrossEntropyLoss()
