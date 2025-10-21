@@ -3,7 +3,7 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
 from dataset import GestureDataset 
-from model import FeedForwardN
+from model import FeedForwardNN
 
 def train_model(csv_path, input_size, hidden_size, output_size, batch_size=32, lr=0.01, epochs=20):
     #caricamento del dataset
