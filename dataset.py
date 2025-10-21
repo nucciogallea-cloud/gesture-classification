@@ -1,24 +1,26 @@
 import torch
-from torch.utils.data import Dataset
+from sklearn.preprocessing import StandardScaler
 import pandas as pd
-from sklearn.preprocessing import LabelEncoder
 
-class GestureDataset(Dataset):
+class GestureDataset(torch.utils.data.Dataset):
     def __init__(self, csv_path):
-        #caricamento del CSV in un dataframe pandas
-        self.df = pd.read_csv(csv_path)
+        # Carica i dati
+        self.data = pd.read_csv(csv_path)
         
-        #separazione delle features dalla colonna target
-        self.features = self.df.drop('target', axis=1).values.astype('float32')
+        # Supponiamo che la colonna target sia l'ultima
+        self.features = self.data.iloc[:, :-1].values  # Tutte le colonne tranne l'ultima
+        self.labels = self.data.iloc[:, -1].values  # L'ultima colonna è la target label
         
-        #encoding delle etichette 
-        self.label_encoder = LabelEncoder()
-        self.labels = self.label_encoder.fit_transform(self.df['target'])
+        # Standardizzazione dei dati (features)
+        self.scaler = StandardScaler()
+        self.features = self.scaler.fit_transform(self.features)  # Standardizza le features
+        
+        # Conversione in tensori
+        self.features = torch.tensor(self.features, dtype=torch.float32)
+        self.labels = torch.tensor(self.labels, dtype=torch.long)
         
     def __len__(self):
-        return len(self.df)
+        return len(self.data)
     
     def __getitem__(self, idx):
-        x = torch.tensor(self.features[idx])
-        y = torch.tensor(self.labels[idx]).long()
-        return x, y
+        return self.features[idx], self.labels[idx]
