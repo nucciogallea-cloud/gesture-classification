@@ -7,15 +7,15 @@ class GestureDataset(torch.utils.data.Dataset):
         # Carica i dati
         self.data = pd.read_csv(csv_path)
         
-        # Supponiamo che la colonna target sia l'ultima
-        self.features = self.data.iloc[:, :-1].values  # Tutte le colonne tranne l'ultima
-        self.labels = self.data.iloc[:, -1].values  # L'ultima colonna è la target label
+        #separazione delle features dalle labels
+        self.features = self.data.iloc[:, :-1].values  #tutte le colonne tranne l'ultima
+        self.labels = self.data.iloc[:, -1].values  #l'ultima colonna è il target
         
-        # Standardizzazione dei dati (features)
+        #standardizzazione dei dati (features)
         self.scaler = StandardScaler()
-        self.features = self.scaler.fit_transform(self.features)  # Standardizza le features
+        self.features = self.scaler.fit_transform(self.features) 
         
-        # Conversione in tensori
+        #conversione in tensori
         self.features = torch.tensor(self.features, dtype=torch.float32)
         self.labels = torch.tensor(self.labels, dtype=torch.long)
         
