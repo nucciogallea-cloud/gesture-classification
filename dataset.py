@@ -5,13 +5,13 @@ from sklearn.preprocessing import LabelEncoder
 
 class GestureDataset(Dataset):
     def __init__(self, csv_path):
-        # Carica il CSV in un DataFrame pandas
+        #caricamento del CSV in un dataframe pandas
         self.df = pd.read_csv(csv_path)
         
-        # Separiamo le features dalla colonna target
+        #separazione delle features dal target
         self.features = self.df.drop('target', axis=1).values.astype('float32')
         
-        # Encode delle etichette testuali in numeri
+        #encoding delle etichette (0,1,2,3)
         self.label_encoder = LabelEncoder()
         self.labels = self.label_encoder.fit_transform(self.df['target'])
         
