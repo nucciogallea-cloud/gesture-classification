@@ -7,7 +7,7 @@ class GestureRNN(nn.Module):
         self.hidden_size = hidden_size
         self.num_layers = num_layers
         
-        # RNN layer (puoi usare LSTM o GRU)
+        # RNN layer 
         self.rnn = nn.LSTM(input_size, hidden_size, num_layers, batch_first=True, dropout=dropout)
         
         # Fully connected per classificazione
