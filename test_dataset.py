@@ -1,26 +1,19 @@
+import torch
 from dataset import GestureDataset
-from torch.utils.data import DataLoader
 
-# Percorso alla cartella train
-train_dir = "DYLEM-GRID-cleaned/train"
-
-# Lista delle classi
-classes = ["zoom", "waving", "finger_wagging", "air_quotes"]
+# Modifica questo percorso con quello corretto su Google Drive
+train_folder = "/content/drive/MyDrive/DYLEM-GRID_Cleaned/train"
 
 # Crea il dataset
-dataset = GestureDataset(root_dir=train_dir, classes=classes)
+dataset = GestureDataset(root_dir=train_folder)
 
-# Controlla lunghezza dataset
-print(f"Numero di sample: {len(dataset)}")
+# Controlla il numero di sample caricati
+print(f"Numero di sample: {len(dataset)}\n")
 
-# Prendi un sample a caso
-sequence, label = dataset[0]
-print(f"Shape della sequenza: {sequence.shape}")
-print(f"Label: {label}")
-
-# Usa DataLoader per vedere un batch
-dataloader = DataLoader(dataset, batch_size=2, shuffle=True)
-for batch_seq, batch_labels in dataloader:
-    print(f"Batch shape: {batch_seq.shape}")
-    print(f"Batch labels: {batch_labels}")
-    break  # Basta un batch per test
+# Mostra il primo sample
+if len(dataset) > 0:
+    sequence, label = dataset[0]
+    print("Shape della sequenza:", sequence.shape)  # seq_len x num_features
+    print("Label:", label)
+else:
+    print("Nessun dato trovato nel percorso specificato.")
