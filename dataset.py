@@ -1,24 +1,49 @@
+import os
+import pandas as pd
 import torch
 from torch.utils.data import Dataset
-import pandas as pd
-from sklearn.preprocessing import LabelEncoder
 
 class GestureDataset(Dataset):
-    def __init__(self, csv_path):
-        #caricamento del CSV in un dataframe pandas
-        self.df = pd.read_csv(csv_path)
-        
-        #separazione delle features dal target
-        self.features = self.df.drop('target', axis=1).values.astype('float32')
-        
-        #encoding delle etichette (0,1,2,3)
-        self.label_encoder = LabelEncoder()
-        self.labels = self.label_encoder.fit_transform(self.df['target'])
-        
+    def __init__(self, root_dir, classes=None, transform=None):
+        """
+        Dataset per gesture recognition dai CSV.
+        Args:
+            root_dir (str): percorso alla cartella 'train' o 'test'
+            classes (list, optional): lista delle classi da considerare
+            transform (callable, optional): trasformazione opzionale sui dati
+        """
+        self.root_dir = root_dir
+        self.transform = transform
+        self.data = []
+        self.labels = []
+
+        # Se non specificato, prendo tutte le sottocartelle
+        if classes is None:
+            classes = sorted(os.listdir(root_dir))
+        self.classes = classes
+        self.class_to_idx = {cls_name: i for i, cls_name in enumerate(classes)}
+
+        # Ciclo sulle classi e CSV
+        for cls_name in classes:
+            cls_folder = os.path.join(root_dir, cls_name)
+            if not os.path.isdir(cls_folder):
+                continue
+            for file_name in os.listdir(cls_folder):
+                if file_name.endswith(".csv"):
+                    file_path = os.path.join(cls_folder, file_name)
+                    df = pd.read_csv(file_path)
+                    # seleziono solo colonne numeriche
+                    df = df.select_dtypes(include=["float64", "int64"])
+                    self.data.append(df.values.astype('float32'))
+                    self.labels.append(self.class_to_idx[cls_name])
+
     def __len__(self):
-        return len(self.df)
-    
+        return len(self.data)
+
     def __getitem__(self, idx):
-        x = torch.tensor(self.features[idx])
-        y = torch.tensor(self.labels[idx]).long()
-        return x, y
+        sequence = torch.tensor(self.data[idx])  # shape: seq_len x num_features
+        label = torch.tensor(self.labels[idx], dtype=torch.long)
+        if self.transform:
+            sequence = self.transform(sequence)
+        return sequence, label
+
