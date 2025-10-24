@@ -2,13 +2,13 @@ import torch
 import torch.nn as nn
 
 class GestureRNN(nn.Module):
-    def __init__(self, input_size=174, hidden_size=128, num_layers=2, num_classes=4, dropout=0.2):
+    def __init__(self, input_size=174, hidden_size=128, num_layers=2, num_classes=4):
         super(GestureRNN, self).__init__()
         self.hidden_size = hidden_size
         self.num_layers = num_layers
         
         # RNN layer 
-        self.rnn = nn.LSTM(input_size, hidden_size, num_layers, batch_first=True, dropout=dropout)
+        self.rnn = nn.LSTM(input_size, hidden_size, num_layers, batch_first=True)
         
         # Fully connected per classificazione
         self.fc = nn.Linear(hidden_size, num_classes)
