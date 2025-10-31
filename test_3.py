@@ -7,6 +7,7 @@ import numpy as np
 from sklearn.metrics import confusion_matrix
 import matplotlib.pyplot as plt
 import seaborn as sns
+import os
 
 # -----------------------------
 # 1. Impostare seed per riproducibilità
@@ -74,4 +75,11 @@ sns.heatmap(conf_matrix, annot=True, fmt='d', cmap='Blues', xticklabels=class_na
 plt.xlabel("Predetto")
 plt.ylabel("Reale")
 plt.title("Confusion Matrix")
+
+# Salva la figura anche su file
+output_path = "confusion_matrix.png"
+plt.savefig(output_path, bbox_inches='tight')
+print(f"Heatmap salvata come {output_path}")
+
+# Mostra la figura inline in Colab
 plt.show()
