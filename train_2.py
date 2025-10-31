@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
-from dataset import GestureDataset
+from dataset_2 import GestureDataset
 from model import GestureRNN
 import random
 import numpy as np
