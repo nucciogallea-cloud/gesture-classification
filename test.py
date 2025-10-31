@@ -1,46 +1,69 @@
-import os
-import pandas as pd
+
 import torch
-from torch.utils.data import Dataset
+from torch.utils.data import DataLoader
+from dataset import GestureDataset
+from model import GestureRNN
+import random
+import numpy as np
 
-class GestureDataset(Dataset):
-    def __init__(self, root_dir, transform=None):
-        """
-        Args:
-            root_dir (string): Directory con le sottocartelle dei target (es. train o test)
-            transform (callable, optional): Trasformazioni da applicare ai dati
-        """
-        self.root_dir = root_dir
-        self.transform = transform
-        self.data = []
-        self.labels = []
+# -----------------------------
+# 1. Impostare seed per riproducibilità
+# -----------------------------
+seed = 42
+random.seed(seed)
+np.random.seed(seed)
+torch.manual_seed(seed)
+torch.cuda.manual_seed(seed)
+torch.cuda.manual_seed_all(seed)
 
-        # Ordiniamo le classi alfabeticamente per garantire determinismo
-        class_names = sorted([d for d in os.listdir(root_dir) if os.path.isdir(os.path.join(root_dir, d))])
-        self.class_map = {cls_name: idx for idx, cls_name in enumerate(class_names)}
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
 
-        # Carica tutti i CSV
-        for cls_name, label in self.class_map.items():
-            cls_folder = os.path.join(root_dir, cls_name)
-            for file_name in sorted(os.listdir(cls_folder)):  # ordinamento deterministico dei file
-                if file_name.endswith(".csv"):
-                    file_path = os.path.join(cls_folder, file_name)
-                    df = pd.read_csv(file_path).dropna()
-                    if df.shape[0] > 0:
-                        self.data.append(df.values)
-                        self.labels.append(label)
+# -----------------------------
+# 2. Configurazioni
+# -----------------------------
+test_folder = "/content/drive/MyDrive/DYLEM-GRID_Cleaned/test"
+batch_size = 8
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-        print(f"Numero di sample: {len(self.data)}")
-        print(f"Class map: {self.class_map}")
+# -----------------------------
+# 3. Dataset e DataLoader
+# -----------------------------
+test_dataset = GestureDataset(test_folder)
 
-    def __len__(self):
-        return len(self.data)
+g = torch.Generator()
+g.manual_seed(seed)
 
-    def __getitem__(self, idx):
-        sequence = torch.tensor(self.data[idx], dtype=torch.float32)  # shape: seq_len x num_features
-        label = torch.tensor(self.labels[idx], dtype=torch.long)
-        if self.transform:
-            sequence = self.transform(sequence)
-        return sequence, label
+test_loader = DataLoader(
+    test_dataset,
+    batch_size=batch_size,
+    shuffle=False,
+    generator=g
+)
 
+# -----------------------------
+# 4. Modello
+# -----------------------------
+model = GestureRNN(input_size=174, hidden_size=128, num_layers=2, num_classes=len(test_dataset.class_map)).to(device)
+model.load_state_dict(torch.load("gesture_rnn.pth", map_location=device))
+model.eval()
+
+# -----------------------------
+# 5. Valutazione
+# -----------------------------
+correct = 0
+total = 0
+
+with torch.no_grad():
+    for sequences, labels in test_loader:
+        sequences = sequences.float().to(device)
+        labels = labels.to(device)
+
+        outputs = model(sequences)
+        _, predicted = torch.max(outputs.data, 1)
+        total += labels.size(0)
+        correct += (predicted == labels).sum().item()
+
+accuracy = 100 * correct / total
+print(f"Accuratezza sul test set: {accuracy:.2f}%")
 
