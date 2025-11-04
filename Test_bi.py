@@ -27,7 +27,7 @@ torch.backends.cudnn.benchmark = False
 test_folder = "/content/drive/MyDrive/DYLEM-GRID_Cleaned/test"
 batch_size = 8
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-class_names = ["Classe1", "Classe2", "Classe3", "Classe4"]  # Sostituisci con i nomi reali
+class_names = ["Classe1", "Classe2", "Classe3", "Classe4"]  
 
 # -----------------------------
 # 3. Dataset e DataLoader
