@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, random_split
 from dataset_2 import GestureDataset
-from LSTM_bi import GestureRNN
+from model_2 import GestureRNN
 import random
 import numpy as np
 
@@ -22,10 +22,10 @@ torch.backends.cudnn.benchmark = False
 # 2. Configurazioni
 # -----------------------------
 train_folder = "/content/drive/MyDrive/DYLEM-GRID_Cleaned/train"
-batch_size = 16  # leggermente più grande
+batch_size = 16
 learning_rate = 0.001
 num_epochs = 50
-patience = 7  # early stopping più permissivo
+patience = 7
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # -----------------------------
@@ -44,12 +44,14 @@ val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
 # -----------------------------
 model = GestureRNN(input_size=174, hidden_size=128, num_layers=2, num_classes=4, dropout=0.4).to(device)
 
-# Class weighting (aumenta peso Classe 3)
+# Class weighting 
 class_weights = torch.tensor([1.0, 1.0, 1.0, 1.2]).to(device)
 criterion = nn.CrossEntropyLoss(weight=class_weights)
 
 optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate, weight_decay=1e-4)
-scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=3, verbose=True)
+
+# Scheduler 
+scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=3)
 
 # -----------------------------
 # 5. Training loop con validation, early stopping e scheduler
@@ -89,8 +91,12 @@ for epoch in range(num_epochs):
     
     print(f"Epoch [{epoch+1}/{num_epochs}]  Train Loss: {avg_train_loss:.4f}  Val Loss: {avg_val_loss:.4f}")
 
-    # Scheduler
+    # Scheduler step e log manuale del learning rate
+    old_lr = optimizer.param_groups[0]['lr']
     scheduler.step(avg_val_loss)
+    new_lr = optimizer.param_groups[0]['lr']
+    if new_lr != old_lr:
+        print(f"Learning rate ridotto: {old_lr:.6f} -> {new_lr:.6f}")
 
     # Early stopping
     if avg_val_loss < best_val_loss:
