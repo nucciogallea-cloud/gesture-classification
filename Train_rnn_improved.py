@@ -103,7 +103,8 @@ for epoch in range(num_epochs):
     # -----------------------------
     if val_acc > best_val_acc:
         best_val_acc = val_acc
-        torch.save(model.state_dict(), "gesture_rnn_best.pth")
+        torch.save(model.state_dict(), "gesture_rnn_improved.pth")
+
         epochs_no_improve = 0
     else:
         epochs_no_improve += 1
