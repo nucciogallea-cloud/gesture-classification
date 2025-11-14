@@ -1,7 +1,7 @@
 import torch
 from torch.utils.data import DataLoader
 from dataset_2 import GestureDataset
-from model_2 import GestureRNN
+from RNN_improved import GestureRNNImproved
 import random
 import numpy as np
 from sklearn.metrics import confusion_matrix, classification_report
