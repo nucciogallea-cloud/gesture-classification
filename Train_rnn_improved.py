@@ -42,7 +42,7 @@ val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
 # -----------------------------
 # 4. Modello, Loss, Optimizer, Scheduler
 # -----------------------------
-model = GestureRNN(input_size=174, hidden_size=128, num_layers=2, num_classes=4).to(device)
+model = GestureRNNImproved(input_size=174, hidden_size=128, num_layers=2, num_classes=4).to(device)
 criterion = nn.CrossEntropyLoss()
 optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
 
