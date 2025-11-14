@@ -25,7 +25,7 @@ train_folder = "/content/drive/MyDrive/DYLEM-GRID_Cleaned/train"
 batch_size = 8
 learning_rate = 0.001
 num_epochs = 50
-patience = 5  # Early stopping se la validation accuracy non migliora per 5 epoche
+patience = 10  # Early stopping se la validation accuracy non migliora per 5 epoche
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # -----------------------------
