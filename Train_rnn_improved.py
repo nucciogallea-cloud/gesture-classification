@@ -103,7 +103,7 @@ for epoch in range(num_epochs):
     # -----------------------------
     if val_acc > best_val_acc:
         best_val_acc = val_acc
-        torch.save(model.state_dict(), "gesture_rnn_improved.pth")
+        torch.save(model.state_dict(), "gesture_rnn_bidirectional.pth")
 
         epochs_no_improve = 0
     else:
@@ -116,11 +116,12 @@ for epoch in range(num_epochs):
     # Scheduler step e log manuale del learning rate
     # -----------------------------
     old_lr = optimizer.param_groups[0]['lr']
-    scheduler.step(val_acc)
+    scheduler.step(avg_val_loss)
+
     new_lr = optimizer.param_groups[0]['lr']
     if new_lr != old_lr:
         print(f"Learning rate ridotto: {old_lr:.6f} -> {new_lr:.6f}")
 
-print("Training completato. Modello migliore salvato come gesture_rnn_best.pth")
+print("Training completato. Modello migliore salvato come gesture_rnn_bidirectional.pth")
 
         
