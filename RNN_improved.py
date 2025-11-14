@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 
 class GestureRNNImproved(nn.Module):
-    def __init__(self, input_size, hidden_size=128, num_layers=2, num_classes=4, dropout=0.3, bidirectional=True):
+    def __init__(self, input_size, hidden_size=128, num_layers=1, num_classes=4, dropout=0.3, bidirectional=True):
         super(GestureRNNImproved, self).__init__()
         self.hidden_size = hidden_size
         self.num_layers = num_layers
