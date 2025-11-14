@@ -37,7 +37,7 @@ test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
 # -----------------------------
 # 4. Modello
 # -----------------------------
-model = GestureRNNImproved(input_size=174, hidden_size=128, num_layers=2, num_classes=4).to(device)
+model = GestureRNNImproved(input_size=174, hidden_size=128, num_layers=1, num_classes=4).to(device)
 model.load_state_dict(torch.load("gesture_rnn_improved.pth", map_location=device))
 
 model.eval()
