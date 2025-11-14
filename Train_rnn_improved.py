@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, random_split
 from dataset_2 import GestureDataset
-from RNN_improved import GestureRNN
+from RNN_improved import GestureRNNImproved
 import random
 import numpy as np
 
