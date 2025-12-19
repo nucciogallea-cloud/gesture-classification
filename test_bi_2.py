@@ -1,6 +1,6 @@
 import torch
 from torch.utils.data import DataLoader
-from dataset_2 import GestureDataset
+from dataset import GestureDataset
 from LSTM_bi_2 import GestureRNN
 import random
 import numpy as np
