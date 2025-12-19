@@ -3,7 +3,7 @@ from torch.utils.data import DataLoader
 import numpy as np
 from sklearn.metrics import confusion_matrix
 from dataset import GestureDataset
-from model import GestureSimpleRNN
+from rnn_model import GestureSimpleRNN
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Device: {device}")
