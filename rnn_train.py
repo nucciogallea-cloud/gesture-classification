@@ -4,7 +4,7 @@ from torch.utils.data import DataLoader, random_split
 import random
 import numpy as np
 from dataset import GestureDataset
-from model import GestureSimpleRNN
+from rnn_model import GestureSimpleRNN
 
 # -----------------------------
 # 1. Impostare seed
