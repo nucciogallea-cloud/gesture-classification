@@ -25,4 +25,8 @@ Questo progetto implementa e confronta un modello RNN e un modello LSTM bidirezi
   Script di test e valutazione del modello RNN.
 
 ## Note
+I dati sequenziali per RNN e LSTM sono troppo grandi per essere caricati direttamente su Colab.
+Per questo motivo, il dataset è stato caricato su Google Drive.
+I percorsi nel codice (train_folder, test_folder) devono essere aggiornati se si vuole usare un dataset locale o un’altra posizione.
+Per usare Colab: montare Google Drive (from google.colab import drive; drive.mount('/content/drive')) e verificare che i percorsi puntino alle cartelle corrette.
 L'addestramento dei modelli (soprattutto il modello della lstm) è computazionalmente costoso e può richiedere diverse ore.
