@@ -3,8 +3,8 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, random_split
 import random
 import numpy as np
-from dataset import GestureDataset       #import del dataset personalizzato
-from rnn_model import GestureSimpleRNN  #import del modello RNN semplice
+from src.data.dataset import GestureDataset
+from src.models.rnn_model import GestureSimpleRNN
 
 #impostazione seed per riproducibilità
 

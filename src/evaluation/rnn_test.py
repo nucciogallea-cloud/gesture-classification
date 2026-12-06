@@ -2,8 +2,8 @@ import torch
 from torch.utils.data import DataLoader
 import numpy as np
 from sklearn.metrics import confusion_matrix
-from dataset import GestureDataset
-from rnn_model import GestureSimpleRNN
+from src.data.dataset import GestureDataset
+from src.models.rnn_model import GestureSimpleRNN
 
 
 #impostazione device
